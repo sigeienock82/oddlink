@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Past Posts - SEC ODDS</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/global.js"></script>
+  <script defer src="js/past_posts.js"></script>
+</head>
+<body class="secondary">
+  <header class="header">
+    <div class="logo">SEC ODDS</div>
+    <div class="header-right">
+      <button class="menu-toggle" onclick="openMenu()">☰</button>
+    </div>
+  </header>
+
+  <div class="side-menu" id="sideMenu">
+    <button class="close-menu" onclick="closeMenu()">✕</button>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="myaccount.html">My Account</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><button onclick="toggleTheme()">🌓 Change Theme</button></li>
+    </ul>
+  </div>
+
+  <main class="page-wrapper" style="padding-top:100px">
+    <div class="section-card">
+      <h1>Past Posts</h1>
+      <p>Filter past photos by category — Free or by package.</p>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;margin-bottom:18px">
+        <button class="header-btn filterBtn" data-filter="all">All</button>
+        <button class="header-btn filterBtn" data-filter="free">Free</button>
+        <button class="header-btn filterBtn" data-filter="1">1-day</button>
+        <button class="header-btn filterBtn" data-filter="3">3-day</button>
+        <button class="header-btn filterBtn" data-filter="7">7-day</button>
+        <button class="header-btn filterBtn" data-filter="30">30-day</button>
+      </div>
+
+      <div id="gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div>
+
+      <div style="margin-top:18px;display:flex;gap:8px;align-items:center;">
+        <button class="backBtn" style="width:90px" onclick="location.href='dashboard.html'">Back</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="photo-modal-overlay" id="photoModal" style="display:none">
+    <div class="photo-modal-content">
+      <button class="close-photo" id="closePhoto">×</button>
+      <img id="photoModalImg" src="">
+      <p id="photoModalMeta" style="text-align:center;color:var(--text);margin-top:8px"></p>
+    </div>
+  </div>
+
+  <footer>© 2025 SEC ODDS</footer>
+</body>
+</html>

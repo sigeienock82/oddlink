@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Us – SEC ODDS</title>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/contact.js"></script>
+<script defer src="js/menu.js"></script>
+<script defer src="js/theme.js"></script>
+</head>
+
+<body class="secondary">
+
+<header class="header">
+  <div class="logo">SEC ODDS</div>
+  <button class="menu-toggle" onclick="openMenu()">☰</button>
+</header>
+
+<div class="side-menu" id="sideMenu">
+  <button class="close-menu" onclick="closeMenu()">✕</button>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li onclick="toggleTheme()">🌓 Change Theme</li>
+  </ul>
+</div>
+
+<div class="page-wrapper fade-in">
+
+  <div class="section-card" style="max-width:550px;">
+      <h1 style="text-align:center; margin-bottom:20px;">Contact Us</h1>
+
+      <div class="deposit-form">
+        <input id="contactName" placeholder="Your name">
+        <input id="contactInfo" placeholder="Phone or Email">
+        <textarea id="contactMessage" placeholder="Write your message..." rows="5"></textarea>
+        <button onclick="sendContactMessage()">Send Message</button>
+              <button class="backBtn" style="width:90px;padding:8px 10px;font-size:0.95rem;margin-top:12px" onclick="location.href='index.html'">Back</button>
+
+      </div>
+  </div>
+
+</div>
+
+</body>
+</html>

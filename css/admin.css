@@ -1,0 +1,167 @@
+/* admin.css */
+
+/* General Page */
+body.secondary {
+  background: #1a1a1a;
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: #111;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.header .logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.header .header-right button {
+  margin-left: 8px;
+}
+
+/* Page Wrapper */
+.page-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 20px 60px; /* top padding for fixed header */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Section Card */
+.section-card {
+  background: #222;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+/* Section Headings */
+.section-card h2 {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 6px;
+}
+
+/* Inputs */
+input, select, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #111;
+  color: #fff;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+}
+
+/* Buttons */
+button.big-btn, button.header-btn, .backBtn {
+  background: #0077ff;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+button.big-btn:hover, button.header-btn:hover, .backBtn:hover {
+  background: #005fcc;
+}
+
+/* Back Button Fixed */
+.backBtn {
+  position: fixed;
+  bottom: 30px;
+  left: 20px;
+  z-index: 1000;
+}
+
+/* Post Card */
+.post-card {
+  background: #1f1f1f;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+/* Images Preview */
+#imagesPreview img, #bgPreview img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #444;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+thead th {
+  background: #111;
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #444;
+}
+
+tbody td {
+  padding: 8px;
+  border-bottom: 1px solid #333;
+}
+
+/* Approve Payment Button */
+button.approve-btn {
+  background: #28a745;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+button.approve-btn:hover {
+  background: #1e7e34;
+}
+
+/* Remove Background Button */
+#removeBackgroundBtn {
+  background: #ff4444;
+}
+
+#removeBackgroundBtn:hover {
+  background: #cc0000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-wrapper {
+    padding: 120px 12px 60px;
+  }
+  
+  .section-card {
+    padding: 12px 14px;
+  }
+
+  table thead, table tbody, table tr, table td, table th {
+    font-size: 0.85rem;
+  }
+}

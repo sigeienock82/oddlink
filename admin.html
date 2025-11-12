@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard - SEC ODDS</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/global.js"></script>
+  <script defer src="js/admin.js"></script>
+</head>
+<body class="secondary">
+  <header class="header">
+    <div class="logo">SEC ODDS — Admin</div>
+    <div class="header-right">
+      <button id="adminLogout" class="header-btn" style="padding:8px 10px;font-size:0.95rem">Logout</button>
+      <button class="menu-toggle" onclick="openMenu()">☰</button>
+    </div>
+  </header>
+
+  <div class="side-menu" id="sideMenu">
+    <button class="close-menu" onclick="closeMenu()">✕</button>
+    <ul>
+      <li><a href="admin_deposits.html">Pending Deposits</a></li>
+      <li><a href="admin_messages.html">User Messages</a></li>
+      <li><a href="admin_users.html">Registered Users</a></li>
+    </ul>
+  </div>
+
+  <main style="display:flex;gap:18px;padding-top:92px;align-items:flex-start;min-height:100vh">
+    <aside style="width:260px;min-height:70vh;padding:20px;position:fixed;left:18px;top:90px;background:rgba(0,0,0,0.03);border-radius:12px;">
+      <nav style="display:flex;flex-direction:column;gap:10px">
+        <button class="header-btn admin-nav" data-panel="overview">Overview</button>
+        <button class="header-btn admin-nav" data-panel="postFree">Post Free Odds</button>
+        <button class="header-btn admin-nav" data-panel="postPremium">Post Premium</button>
+        <button class="header-btn admin-nav" data-panel="backgrounds">Backgrounds</button>
+        <button class="header-btn admin-nav" data-panel="users">Registered Users</button>
+        <button class="header-btn admin-nav" data-panel="purchases">Purchases</button>
+        <button class="header-btn" onclick="location.href='admin_deposits.html'">Pending Deposits</button>
+        <button class="header-btn" onclick="location.href='admin_messages.html'">Messages</button>
+      </nav>
+      <div style="margin-top:22px;">
+        <button class="backBtn" style="width:90px" onclick="location.href='index.html'">Back</button>
+      </div>
+    </aside>
+
+    <section id="contentArea" style="margin-left:300px;flex:1;padding:20px;max-width:1100px">
+      <div class="section-card admin-panel" id="panel-overview">
+        <h1>Admin Overview</h1>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div class="post-card" style="flex:1;min-width:220px">
+            <h3>Registered Users</h3>
+            <p id="statUsers">0</p>
+            <button class="dashboard-btn" onclick="openPanel('users')">Manage Users</button>
+          </div>
+          <div class="post-card" style="flex:1;min-width:220px">
+            <h3>Pending Deposits</h3>
+            <p id="statDeposits">0</p>
+            <button class="dashboard-btn" onclick="location.href='admin_deposits.html'">Open Deposits</button>
+          </div>
+          <div class="post-card" style="flex:1;min-width:220px">
+            <h3>Purchases</h3>
+            <p id="statPurchases">0</p>
+            <button class="dashboard-btn" onclick="openPanel('purchases')">View Purchases</button>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <h2>Recent Posts</h2>
+          <div id="recentPosts"></div>
+        </div>
+      </div>
+
+      <div class="section-card admin-panel" id="panel-postFree" style="display:none">
+        <h1>Post Free Odds</h1>
+        <div class="post-card">
+          <label>Description</label>
+          <input id="freeDesc" placeholder="Short description">
+          <label style="margin-top:8px">Upload photo</label>
+          <input type="file" id="freePhotoInput" accept="image/*">
+          <button class="big-btn" id="postFreeBtn" style="margin-top:12px">Post Free Odd</button>
+        </div>
+        <div style="margin-top:12px">
+          <h3>Existing Free Posts</h3>
+          <div id="freeList"></div>
+        </div>
+      </div>
+
+      <div class="section-card admin-panel" id="panel-postPremium" style="display:none">
+        <h1>Post Premium</h1>
+        <div class="post-card">
+          <label>Description</label>
+          <input id="premDesc" placeholder="Short description">
+          <label style="margin-top:8px">Attach to package</label>
+          <select id="premPackage">
+            <option value="">All Premium</option>
+            <option value="1">1 Day</option>
+            <option value="3">3 Days</option>
+            <option value="7">7 Days</option>
+            <option value="30">30 Days</option>
+          </select>
+
+          <label style="margin-top:8px">Upload photo</label>
+          <input type="file" id="premPhotoInput" accept="image/*">
+          <button class="big-btn" id="postPremBtn" style="margin-top:12px">Post Premium Odd</button>
+        </div>
+
+        <div style="margin-top:12px">
+          <h3>Existing Premium Posts</h3>
+          <div id="premList"></div>
+        </div>
+      </div>
+
+      <div class="section-card admin-panel" id="panel-backgrounds" style="display:none">
+        <h1>Backgrounds</h1>
+        <div class="post-card">
+          <label>Upload background image (will be saved as data URL)</label>
+          <input type="file" id="bgInput" accept="image/*">
+          <button class="big-btn" id="uploadBgBtn" style="margin-top:8px">Upload Background</button>
+        </div>
+
+        <div style="margin-top:12px">
+          <h3>Uploaded Backgrounds</h3>
+          <div id="bgList"></div>
+        </div>
+      </div>
+
+      <div class="section-card admin-panel" id="panel-users" style="display:none">
+        <h1>Registered Users</h1>
+        <div style="margin-top:12px">
+          <table class="table" id="usersTable">
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Balance</th><th>Premium</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-card admin-panel" id="panel-purchases" style="display:none">
+        <h1>Purchases</h1>
+        <div style="margin-top:12px">
+          <table class="table" id="purchasesTable">
+            <thead><tr><th>User</th><th>Email</th><th>Package</th><th>Amount</th><th>Expiry</th><th>Date</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="position:fixed;bottom:0;left:0;width:100%;">© 2025 SEC ODDS Admin</footer>
+</body>
+</html>

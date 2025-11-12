@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin – Messages</title>
+<link rel="stylesheet" href="../css/style.css">
+<script defer src="../js/admin_messages.js"></script>
+<script defer src="../js/theme.js"></script>
+<script defer src="../js/menu.js"></script>
+</head>
+
+<body class="secondary">
+
+<header class="header">
+  <div class="logo">SEC ODDS – ADMIN</div>
+  <button class="menu-toggle" onclick="openMenu()">☰</button>
+</header>
+
+<div class="side-menu" id="sideMenu">
+  <button class="close-menu" onclick="closeMenu()">✕</button>
+  <ul>
+    <li><a href="admin_dashboard.html">Dashboard</a></li>
+    <li><a href="admin_messages.html">Messages</a></li>
+    <li><a href="admin_users.html">Users</a></li>
+    <li><a href="../dashboard.html">User View</a></li>
+    <li onclick="toggleTheme()">🌓 Change Theme</li>
+  </ul>
+</div>
+
+<div class="page-wrapper fade-in">
+
+  <button class="backBtnSmall" onclick="history.back()">Back</button>
+
+  <h1 style="margin-bottom:20px;">User Messages</h1>
+
+  <div id="messagesContainer" class="section-card">
+    <!-- Messages inserted by JS -->
+  </div>
+
+</div>
+
+</body>
+</html>
